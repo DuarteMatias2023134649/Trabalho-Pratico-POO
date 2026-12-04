@@ -20,7 +20,7 @@ Fabrica* ComandoAvanca::executa(Fabrica *f, const string& val1, const string& va
             if (passos <= 0)
                 passos = 1;
         }catch (exception e) {
-            cout<< "Erro nos atributos";
+            cout<< "Erro nos atributos\n";
             return f;
         };
 
@@ -28,8 +28,10 @@ Fabrica* ComandoAvanca::executa(Fabrica *f, const string& val1, const string& va
     for (int i = 0; i < passos; ++i) {
         f->avancaInstante();
     }
-    f->desenha(*ecra, f->getInstante(), f->getCreditos(), f->getNumEngenheiros());
-    ecra->mostra();
+    if (ecra != nullptr) {
+        f->desenha(*ecra, f->getInstante(), f->getCreditos(), f->getNumEngenheiros());
+        ecra->mostra();
+    }
     return f;
 }
 

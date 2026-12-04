@@ -16,12 +16,19 @@ Fabrica* ComandoFabrica::executa(Fabrica *f, const string& val1, const string& v
         cout << "Ja foi criada a fabrica";
         return f;
     }else {
+        int linhas;
+        int colunas;
         try {
-            int linhas = stoi(val1);
-            int colunas = stoi(val2);
+            linhas = stoi(val1);
+            colunas = stoi(val2);
+        }
+        catch (exception e) {
 
+            cout << "Erro nos argumentos\n";
+            return f;
+        }
             if ((linhas <= Settings::fabrica_max_linhas && colunas <= Settings::fabrica_max_colunas) &&
-                (linhas >= 10 && colunas >= 10)) {
+                (linhas >= 1 && colunas >= 1)) {
 
                 f = new Fabrica(linhas, colunas);
                 if (f != nullptr) {
@@ -32,13 +39,8 @@ Fabrica* ComandoFabrica::executa(Fabrica *f, const string& val1, const string& v
                 } else {
                     cout << "Tamanho inválido.\n";
                 }
-        }
-        catch (exception e) {
-
-            cout << "Erro nos argumentos\n";
-        }
     }
-      return nullptr;
+      return f;
 }
 
 ComandoFabrica::~ComandoFabrica(){

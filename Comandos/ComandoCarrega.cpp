@@ -23,11 +23,14 @@ Fabrica* ComandoCarrega::executa(Fabrica *f, const string& val1, const string& v
 
     int lin,col;
 
-    if (!(file >> lin >> col))
-        throw "Erro na leitura do ficheiro";
+    if (!(file >> lin >> col)) {
+        cout << "Erro no ficheiro\n";
+        return f;
+    }
+
 
     if ((lin <= Settings::fabrica_max_linhas && col <= Settings::fabrica_max_colunas) &&
-        (lin >= 10 && col >= 10)) {
+        (lin >= 1 && col >= 1)) {
         delete f;
         f = new Fabrica(lin, col,false);
         char tipo;

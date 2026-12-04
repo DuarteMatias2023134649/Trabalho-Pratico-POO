@@ -3,3 +3,12 @@
 //
 
 #include "Engenheiro.h"
+
+Engenheiro::Engenheiro(string nome){
+    Nome = nome;
+    id = conta;
+    conta++;
+    atribuida = nullptr;
+}
+
+Engenheiro::~Engenheiro(){}

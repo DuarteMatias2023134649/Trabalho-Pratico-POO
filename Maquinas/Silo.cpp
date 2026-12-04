@@ -13,6 +13,11 @@ Silo::Silo(const Silo &novo): Maquina(novo) {
 
 }
 
+void Silo::melhora() {
+    probPerda -= Settings::silo_melhoria_reducao_prob;
+    if (probPerda < 0) probPerda = 0;
+}
+
 Silo& Silo::operator=(const Silo& outro) {
     if (this != &outro) {
         for (int i = 0; i < numItens; i++)
@@ -61,8 +66,7 @@ void Silo::atuar() {
         return;
     }
 
-    int prob = Settings::silo_prob_perda;
-    if (prob > 0 && (rand() % 100) < prob) {
+    if (probPerda > 0 && (rand() % 100) < probPerda) {
         delete itens[0];
 
         if (numItens == 1) {

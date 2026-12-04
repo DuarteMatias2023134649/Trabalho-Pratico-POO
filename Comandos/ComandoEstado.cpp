@@ -20,21 +20,26 @@ Fabrica* ComandoEstado::executa(Fabrica *f, const string& val1, const string& va
     cout << "\n ESTADO DA FABRICA \n";
     cout << "Instante atual: " << f->getInstante() << "\n";
     cout << "Creditos: " << f->getCreditos() << "\n";
-
-    cout << "\n Maquinas ";
-    cout << "\nMaquinas: "<< f->getNumMaquinas() <<"\n";
+    cout << "Maquinas: "<< f->getNumMaquinas()<< "\n";
     for (int i = 0; i < f->getLinhas(); ++i) {
         for (int j = 0; j < f->getColunas(); ++j) {
             if (f->temMaquina(i, j)) {
                 Maquina* m = f->getMaquina(i, j);
                 if (m != nullptr) {
-                    cout << "\nMaquina: "<< m->getTipo();
+                    cout << "Maquina: "<< m->getTipo()<< "\n";
                 }
             }
         }
     }
-
-
+    cout << "Engenheiros: " << f->getNumEngenheiros() << "\n";
+    for (Engenheiro* e : f->getEngenheiros()) {
+        cout << "ID: " << e->getId() << " Nome: " << e->getNome();
+        if (e->getAtribuida() == nullptr)
+            cout << " (livre)";
+        else
+            cout << " (atribuido a " << e->getAtribuida()->getTipo() << ")";
+        cout << "\n";
+    }
 
     return f;
 }

@@ -8,6 +8,7 @@
 #include "Maquina.h"
 
 class Silo : public Maquina{
+    int probPerda = Settings::silo_prob_perda;
     Itens** itens = nullptr;
     int numItens = 0;
 public:
@@ -17,6 +18,9 @@ public:
     bool recebeItem(Itens* it);
     Itens* getItem(int y) const;
     void atuar() override;
+    bool isMelhoravel() const override { return probPerda > 0; }
+    int custoMelhoria() const override { return Settings::silo_melhoria_custo; }
+    void melhora()override;
     ~Silo();
 
 

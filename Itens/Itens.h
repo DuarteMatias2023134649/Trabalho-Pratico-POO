@@ -10,9 +10,6 @@ using namespace std;
 
 class Itens {
 
-  string nome;
-  char caracter;
-  int valor;
 
 };
 

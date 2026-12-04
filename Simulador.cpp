@@ -7,9 +7,12 @@
 #include <sstream>
 #include <string>
 
+#include "ComandoAtribui.h"
 #include "ComandoAvanca.h"
 #include "ComandoCarrega.h"
 #include "ComandoCompra.h"
+#include "ComandoContrata.h"
+#include "ComandoDespede.h"
 #include "ComandoEstado.h"
 #include "Comandos/ComandoFim.h"
 #include "Comandos/ComandoLposicao.h"
@@ -17,6 +20,7 @@
 #include "Comandos/ComandoGrava.h"
 #include "Comandos/ComandoCarrega.h"
 #include "ComandoFabrica.h"
+#include "ComandoMelhora.h"
 #include "ComandoRecupera.h"
 #include "ComandoRoda.h"
 #include "ComandoVende.h"
@@ -127,9 +131,33 @@ void Simulador::simular() noexcept{
             fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
 
 
+        }else if (comando == "contrata") {
+
+            cmd = new ComandoContrata();
+
+            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+
         }else if (comando == "estado") {
 
             cmd = new ComandoEstado();
+
+            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+
+        }else if (comando == "atribui") {
+
+            cmd = new ComandoAtribui();
+
+            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+
+        }else if (comando == "despede") {
+
+            cmd = new ComandoDespede();
+
+            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+
+        }else if (comando == "melhora") {
+
+            cmd = new ComandoMelhora();
 
             fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
 

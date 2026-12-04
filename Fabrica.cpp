@@ -9,18 +9,17 @@
 #include "Terreno/Cratera.h"
 #include "Terreno/Deposito.h"
 
-static Terreno* criaTerreno(char tipo, int quantidade) {
+static Terreno *criaTerreno(char tipo, int quantidade) {
     switch (tipo) {
         case '#': return new Cratera();
         case '%':
         case '$':
         case '~': return new Deposito(tipo, quantidade);
-        default:  return new Solo();
+        default: return new Solo();
     }
 }
 
-bool colocaTipos(char tipo,int lin, int col, int quantidade,Terreno*** t) {
-
+bool colocaTipos(char tipo, int lin, int col, int quantidade, Terreno ***t) {
     int colocados = 0;
     while (colocados < quantidade) {
         int r = rand() % lin;
@@ -40,42 +39,39 @@ bool colocaTipos(char tipo,int lin, int col, int quantidade,Terreno*** t) {
 }
 
 void Fabrica::criaGrelha() {
-    terreno = new Terreno**[nLinhas];
+    terreno = new Terreno **[nLinhas];
     for (int i = 0; i < nLinhas; i++) {
-        terreno[i] = new Terreno*[nColunas];
+        terreno[i] = new Terreno *[nColunas];
         for (int j = 0; j < nColunas; j++) {
             terreno[i][j] = new Solo();
         }
     }
 }
 
-Fabrica::Fabrica(int lin,int col){
-
+Fabrica::Fabrica(int lin, int col) {
     nLinhas = lin;
     nColunas = col;
     criaGrelha();
     creditos = Settings::fabrica_creditos_iniciais;
-    nEngenheiros = 0;
     nMaquinas = 0;
     tempo = 0;
     bool a;
-    a = colocaTipos('#',lin,col, Settings::fabrica_num_crateras, terreno);
-    a = a * colocaTipos('%',lin,col, Settings::fabrica_num_depositos_ferro, terreno);
-    a = a * colocaTipos('$',lin,col, Settings::fabrica_num_depositos_silicio, terreno);
-    a = a * colocaTipos('~',lin,col,Settings::fabrica_num_depositos_gelo, terreno);
+    a = colocaTipos('#', lin, col, Settings::fabrica_num_crateras, terreno);
+    a = a * colocaTipos('%', lin, col, Settings::fabrica_num_depositos_ferro, terreno);
+    a = a * colocaTipos('$', lin, col, Settings::fabrica_num_depositos_silicio, terreno);
+    a = a * colocaTipos('~', lin, col, Settings::fabrica_num_depositos_gelo, terreno);
     if (a == true) {
         cout << "Foram Colocados todos";
-    }else {
+    } else {
         cout << "Não foi possivel colocar todos";
     }
 }
-Fabrica::Fabrica(int lin,int col, bool aut){
 
+Fabrica::Fabrica(int lin, int col, bool aut) {
     nLinhas = lin;
     nColunas = col;
     criaGrelha();
     creditos = Settings::fabrica_creditos_iniciais;
-    nEngenheiros = 0;
     nMaquinas = 0;
     tempo = 0;
 }
@@ -83,8 +79,8 @@ Fabrica::Fabrica(int lin,int col, bool aut){
 Fabrica::Fabrica(const Fabrica &novo) {
     *this = novo;
 }
-Fabrica& Fabrica::operator=(const Fabrica& outro) {
 
+Fabrica &Fabrica::operator=(const Fabrica &outro) {
     if (this != &outro) {
         if (terreno != nullptr) {
             for (int i = 0; i < nLinhas; i++) {
@@ -101,15 +97,14 @@ Fabrica& Fabrica::operator=(const Fabrica& outro) {
     }
     tempo = outro.tempo;
     creditos = outro.creditos;
-    nEngenheiros = outro.nEngenheiros;
     nMaquinas = outro.nMaquinas;
     nLinhas = outro.nLinhas;
     nColunas = outro.nColunas;
 
     if (nLinhas > 0 && nColunas > 0 && outro.terreno != nullptr) {
-        terreno = new Terreno**[nLinhas];
+        terreno = new Terreno **[nLinhas];
         for (int i = 0; i < nLinhas; i++) {
-            terreno[i] = new Terreno*[nColunas];
+            terreno[i] = new Terreno *[nColunas];
             for (int j = 0; j < nColunas; j++) {
                 if (outro.terreno[i][j] != nullptr) {
                     char tipo = outro.terreno[i][j]->getTipo();
@@ -133,7 +128,6 @@ void Fabrica::setTipoTerreno(int x, int y, char tipo, int quantidade) {
 }
 
 void Fabrica::desenha(Ecra &ecra, int instante, int creditos, int numEngenheiros) const {
-
     ecra.limparEcra();
 
     int origemLinha = 2;
@@ -143,18 +137,18 @@ void Fabrica::desenha(Ecra &ecra, int instante, int creditos, int numEngenheiros
 
     string reguaColunas = "";
     for (int j = 0; j < nColunas; ++j) {
-        reguaColunas += (char)('A' + j);
+        reguaColunas += (char) ('A' + j);
     }
     ecra.escreverEcra(reguaColunas, origemLinha, origemColuna + 2);
 
     for (int i = 0; i < nLinhas; ++i) {
-        string letraLinha(1, (char)('A' + i));
+        string letraLinha(1, (char) ('A' + i));
         ecra.escreverEcra(letraLinha, origemLinha + 1 + i, origemColuna);
 
         for (int j = 0; j < nColunas; ++j) {
             char simbolo = terreno[i][j]->getTipo();
             if (temMaquina(i, j)) {
-                const Maquina* m = getMaquina(i, j);
+                const Maquina *m = getMaquina(i, j);
                 if (m != nullptr) {
                     if (m->getTipo() == 'T') {
                         char dir = m->getDirecaoSaida();
@@ -182,22 +176,18 @@ void Fabrica::desenha(Ecra &ecra, int instante, int creditos, int numEngenheiros
     ecra.escreverEcra("Maquinas: " + to_string(nMaquinas), origemLinha + 2, painelColuna);
     ecra.escreverEcra("Engenheiros: " + to_string(numEngenheiros), origemLinha + 3, painelColuna);
     ecra.escreverEcra("No ultimo instante:", origemLinha + 5, painelColuna);
-
 }
 
 
-void Fabrica::mostraInfoTerreno(int lin, int col)const {
-
+void Fabrica::mostraInfoTerreno(int lin, int col) const {
     if (lin < 0 || lin >= nLinhas || col < 0 || col >= nColunas) {
         throw("Fora dos Limites da fabrica");
     }
 
-    cout << "Posicao " << (char)('a' + lin) << (char)('a' + col) << ": " << terreno[lin][col]->mostraInfo();
-
+    cout << "Posicao " << (char) ('a' + lin) << (char) ('a' + col) << ": " << terreno[lin][col]->mostraInfo();
 }
 
-void Fabrica::mostraInfoTerreno(int lin, int col,int raio)const {
-
+void Fabrica::mostraInfoTerreno(int lin, int col, int raio) const {
     for (int i = lin - raio; i <= lin + raio; ++i) {
         for (int j = col - raio; j <= col + raio; ++j) {
             if (i >= 0 && i < nLinhas && j >= 0 && j < nColunas) {
@@ -211,14 +201,71 @@ void Fabrica::avancaInstante() {
     tempo++;
     for (int i = 0; i < nLinhas; ++i) {
         for (int j = 0; j < nColunas; ++j) {
-            Maquina* m = terreno[i][j]->getMaquina();
+            Maquina *m = terreno[i][j]->getMaquina();
             if (m != nullptr)
                 m->atuar();
         }
     }
+    creditos -= (int)engenheiros.size() * Settings::engenheiro_salario;
+    if (creditos <= 0) {
+        for (Engenheiro* e : engenheiros) {
+            Maquina* m = e->getAtribuida();
+            if (m != nullptr) {
+                m->removeEngenheiro();
+            }
+            delete e;
+        }
+        engenheiros.clear();
+    }
+    for (Engenheiro* e : engenheiros) {
+        e->addSalario();
+    }
+
 }
 
-Fabrica::~Fabrica(){
+void Fabrica::addEngenheiro(const string &nome) {
+    creditos -= Settings::engenheiro_custo_contratacao;
+    engenheiros.push_back(new Engenheiro(nome));
+}
+
+Engenheiro *Fabrica::getEngenheiro(int id) const {
+    for (Engenheiro *e: engenheiros)
+        if (e->getId() == id)
+            return e;
+    return nullptr;
+}
+
+const vector<Engenheiro*>& Fabrica::getEngenheiros() const {
+    return engenheiros;
+}
+
+bool Fabrica::removeEngenheiro(int id) {
+    auto it = engenheiros.begin();
+    for (it; it != engenheiros.end(); ++it) {
+        if ((*it)->getId() == id) {
+            Maquina *m = (*it)->getAtribuida();
+            if (m != nullptr) {
+                m->removeEngenheiro();
+            }
+            delete *it;
+            engenheiros.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
+void Fabrica::removeMaquina(Maquina* maquina) {
+    auto it = engenheiros.begin();
+    for (it; it != engenheiros.end(); ++it) {
+        if ((*it)->getAtribuida() == maquina) {
+            (*it)->atribuiMaquina(nullptr);
+        }
+    }
+    nMaquinas--;
+}
+
+Fabrica::~Fabrica() {
     if (terreno != nullptr) {
         for (int i = 0; i < nLinhas; i++) {
             for (int j = 0; j < nColunas; j++) {
@@ -229,4 +276,7 @@ Fabrica::~Fabrica(){
         delete[] terreno;
         terreno = nullptr;
     }
+    for (Engenheiro *e: engenheiros)
+        delete e;
+    engenheiros.clear();
 }

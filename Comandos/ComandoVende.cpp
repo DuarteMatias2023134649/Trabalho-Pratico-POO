@@ -65,9 +65,9 @@ Fabrica* ComandoVende::executa(Fabrica *f, const string& val1, const string& val
         default:
             break;
     }
-    f->setCreditos(f->getCreditos() + (custo / 2));
+    f->setCreditos(f->getCreditos() + ((custo*Settings::maquina_percentagem_venda)/100));
     f->setMaquina(x, y, nullptr);
-    f->removeMaquina();
+    f->removeMaquina(m);
     delete m;
     if (ecra != nullptr) {
         f->desenha(*ecra, f->getInstante(), f->getCreditos(), f->getNumEngenheiros());
@@ -75,4 +75,4 @@ Fabrica* ComandoVende::executa(Fabrica *f, const string& val1, const string& val
     }
     return f;
 }
-ComandoVende::~ComandoVende(){}
+ComandoVende::~ComandoVende() {}

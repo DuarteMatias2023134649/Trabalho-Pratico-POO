@@ -5,14 +5,16 @@
 #ifndef FABRICA_H
 #define FABRICA_H
 
+#include <vector>
 #include "Terreno/Terreno.h"
 #include "Ecra.h"
+#include "Engenheiro.h"
 #include "Settings.h"
 
 class Fabrica {
     int tempo;
     int creditos;
-    int nEngenheiros;
+    vector<Engenheiro*> engenheiros;
     int nMaquinas;
     int nLinhas, nColunas;
     Terreno*** terreno;
@@ -34,10 +36,14 @@ public:
     int getInstante()const{return tempo;}
     int getCreditos()const{return creditos;}
     void setCreditos(int c){creditos = c;}
-    int getNumEngenheiros()const{return nEngenheiros;}
+    int getNumEngenheiros()const{return (int)engenheiros.size();}
+    void addEngenheiro(const string& nome);
+    Engenheiro* getEngenheiro(int id) const;
+    const vector<Engenheiro*>& getEngenheiros()const;
+    bool removeEngenheiro(int id);
     int getNumMaquinas()const{return nMaquinas;}
     void addMaquina(){nMaquinas++;}
-    void removeMaquina(){nMaquinas--;}
+    void removeMaquina(Maquina* maquina);
     Fabrica(int l,int col);
     Fabrica(int lin,int col,bool aut);
     Fabrica(const Fabrica &novo);

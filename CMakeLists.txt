@@ -59,4 +59,10 @@ add_executable(TrabalhoPratico
         Terreno/Deposito.h
         Comandos/ComandoRecupera.cpp
         Comandos/ComandoRecupera.h
+        Comandos/ComandoAtribui.cpp
+        Comandos/ComandoAtribui.h
+        Comandos/ComandoDespede.cpp
+        Comandos/ComandoDespede.h
+        Comandos/ComandoMelhora.cpp
+        Comandos/ComandoMelhora.h
 )

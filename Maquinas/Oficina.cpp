@@ -6,7 +6,10 @@
 Oficina::Oficina(char direcaoSaida): Maquina('O', direcaoSaida) {
 
 }
-
+void Oficina::melhora() {
+    if (nMelhorias < Settings::oficina_melhoria_max)
+        nMelhorias++;
+}
 void Oficina::atuar() {
 
 }

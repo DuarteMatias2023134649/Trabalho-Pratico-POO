@@ -7,6 +7,11 @@ Perfuradora::Perfuradora(char direcaoSaida): Maquina('P', direcaoSaida) {
 
 }
 
+void Perfuradora::melhora() {
+    probPerda -= Settings::perfuradora_melhoria_reducao_prob;
+    if (probPerda < 0) probPerda = 0;
+}
+
 void Perfuradora::atuar() {
 
 }

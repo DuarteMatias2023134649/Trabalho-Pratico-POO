@@ -5,6 +5,15 @@
 #include "Maquina.h"
 Maquina::Maquina(char tipo,char dir): tipo(tipo), direcaoSaida(dir){}
 
+void Maquina::addEngenheiro() {
+    nEngenheiros++;
+}
+
+void Maquina::removeEngenheiro() {
+    if (nEngenheiros > 0)
+        nEngenheiros--;
+}
+
 char Maquina::getTipo() const {
     return tipo;
 }
@@ -24,6 +33,7 @@ void Maquina::setItem(Itens* it) {
 Itens* Maquina::getItem() const {
     return item;
 }
+
 Maquina::~Maquina() {
     delete item;
     item = nullptr;
