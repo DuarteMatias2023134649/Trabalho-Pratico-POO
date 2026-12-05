@@ -16,8 +16,8 @@ class Simulador {
 
   Simulador();
   void simular() noexcept;
-  Fabrica& getFabrica()const noexcept;
-  int getTempo()const noexcept;
+  void processarLinha(const string& input, bool& sim);
+  Fabrica* getFabrica() const { return fabrica; }
   ~Simulador();
 
 };

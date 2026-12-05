@@ -41,6 +41,7 @@ Fabrica* ComandoAtribui::executa(Fabrica *f, const string& val1, const string& v
     }
     Engenheiro* e = f->getEngenheiro(id);
     if (e == nullptr) {
+        cout<<"Não existe nenhum engenheiro com esse id\n";
         return f;
     }
     if (e->getAtribuida() == f->getMaquina(x,y)) {

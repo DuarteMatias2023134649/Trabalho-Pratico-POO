@@ -24,6 +24,7 @@ public:
     Itens* getItem() const;
     virtual bool isMelhoravel() const { return false; }
     virtual int  custoMelhoria() const { return 0; }
+    //virtual bool recebe(Itens* it, int instante) = 0;
     virtual void melhora(){}
     virtual void atuar()=0;
     virtual ~Maquina();

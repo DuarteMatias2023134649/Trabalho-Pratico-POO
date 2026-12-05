@@ -14,6 +14,7 @@
 #include "ComandoContrata.h"
 #include "ComandoDespede.h"
 #include "ComandoEstado.h"
+#include "ComandoExecuta.h"
 #include "Comandos/ComandoFim.h"
 #include "Comandos/ComandoLposicao.h"
 #include "Comandos/ComandoAjuda.h"
@@ -33,143 +34,95 @@ Simulador::Simulador(){
     cout << "Simulador"<< endl;
 }
 
-void Simulador::simular() noexcept{
+void Simulador::processarLinha(const string& input, bool& sim) {
     string comando;
-    string val1, val2, val3;
-    string input;
-    bool sim = true;
+    string val1 = "";
+    string val2 = "";
+    string val3 = "";
+    stringstream ss(input);
+
+    if (!(ss >> comando))
+        return;
+
+    ss >> val1;
+    ss >> val2;
+    ss >> val3;
+
     Comandos *cmd = nullptr;
+
+    if (comando == "fim") {
+        cmd = new ComandoFim();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+        sim = false;
+    } else if (comando == "fabrica") {
+        cmd = new ComandoFabrica();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "avanca") {
+        cmd = new ComandoAvanca();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "lposicao") {
+        cmd = new ComandoLposicao();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "ajuda") {
+        cmd = new ComandoAjuda();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "grava") {
+        cmd = new ComandoGrava();
+        fabricaGravada = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "recupera") {
+        cmd = new ComandoRecupera();
+        fabrica = cmd->executa(fabricaGravada, val1, val2, val3, sim, ecra);
+    } else if (comando == "carrega") {
+        cmd = new ComandoCarrega();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "compra") {
+        cmd = new ComandoCompra();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "vende") {
+        cmd = new ComandoVende();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "roda") {
+        cmd = new ComandoRoda();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "contrata") {
+        cmd = new ComandoContrata();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "estado") {
+        cmd = new ComandoEstado();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "atribui") {
+        cmd = new ComandoAtribui();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "despede") {
+        cmd = new ComandoDespede();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "melhora") {
+        cmd = new ComandoMelhora();
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else if (comando == "executa") {
+        cmd = new ComandoExecuta(this);
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+    } else {
+        cout << "Não existe esse comando";
+    }
+
+    delete cmd;
+    cmd = nullptr;
+}
+
+void Simulador::simular() noexcept{
+    bool sim = true;
+    string input;
 
     while(sim){
         cout << endl << endl << endl << "Comando: ";
 
         if (!getline(cin, input))
             break;
-        val1 = "";
-        val2 = "";
-        val3 = "";
-        stringstream ss(input);
 
-        if (!(ss >> comando))
-            continue;
-
-        ss >> val1;
-        ss >> val2;
-        ss >> val3;
-
-        if (comando == "fim") {
-            cmd = new ComandoFim();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-            delete cmd;
-
-            cmd = nullptr;
-
-            break;
-
-        } else if (comando == "fabrica") {
-
-            cmd = new ComandoFabrica();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        } else if (comando == "avanca") {
-
-            cmd = new ComandoAvanca();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "lposicao") {
-
-            cmd = new ComandoLposicao();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "ajuda") {
-
-            cmd = new ComandoAjuda();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "grava") {
-
-            cmd = new ComandoGrava();
-
-            fabricaGravada = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "recupera") {
-
-            cmd = new ComandoRecupera();
-
-            fabrica = cmd->executa(fabricaGravada, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "carrega") {
-
-            cmd = new ComandoCarrega();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "compra") {
-
-            cmd = new ComandoCompra();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-
-        }else if (comando == "vende") {
-
-            cmd = new ComandoVende();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-
-        }else if (comando == "roda") {
-
-            cmd = new ComandoRoda();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-
-        }else if (comando == "contrata") {
-
-            cmd = new ComandoContrata();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "estado") {
-
-            cmd = new ComandoEstado();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "atribui") {
-
-            cmd = new ComandoAtribui();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "despede") {
-
-            cmd = new ComandoDespede();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else if (comando == "melhora") {
-
-            cmd = new ComandoMelhora();
-
-            fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
-
-        }else {
-            cout << "Não existe esse comando";
-        }
-        delete cmd;
-        cmd = nullptr;
+        processarLinha(input, sim);
     }
 }
-
-
 
 Simulador::~Simulador(){
     if (ecra != nullptr) delete ecra;

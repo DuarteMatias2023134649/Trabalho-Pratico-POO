@@ -217,10 +217,6 @@ void Fabrica::avancaInstante() {
         }
         engenheiros.clear();
     }
-    for (Engenheiro* e : engenheiros) {
-        e->addSalario();
-    }
-
 }
 
 void Fabrica::addEngenheiro(const string &nome) {

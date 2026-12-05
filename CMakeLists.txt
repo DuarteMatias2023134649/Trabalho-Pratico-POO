@@ -65,4 +65,6 @@ add_executable(TrabalhoPratico
         Comandos/ComandoDespede.h
         Comandos/ComandoMelhora.cpp
         Comandos/ComandoMelhora.h
+        Comandos/ComandoExecuta.cpp
+        Comandos/ComandoExecuta.h
 )
