@@ -8,7 +8,8 @@
 #include "Itens.h"
 
 class KitHabitat :public Itens{
-
+public:
+    KitHabitat();
 };
 
 

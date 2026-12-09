@@ -8,7 +8,10 @@
 #include "Itens.h"
 
 class MinerioDeFerro :public Itens{
-
+public:
+    MinerioDeFerro();
+    bool eMateriaPrima() const override { return true; }
+    Itens* refina() const override;
 };
 
 

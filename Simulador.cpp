@@ -29,7 +29,6 @@
 
 Simulador::Simulador(){
     fabrica = nullptr;
-    fabricaGravada = nullptr;
     ecra = new Ecra();
     cout << "Simulador"<< endl;
 }
@@ -67,11 +66,11 @@ void Simulador::processarLinha(const string& input, bool& sim) {
         cmd = new ComandoAjuda();
         fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
     } else if (comando == "grava") {
-        cmd = new ComandoGrava();
-        fabricaGravada = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
+        cmd = new ComandoGrava(this);
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
     } else if (comando == "recupera") {
-        cmd = new ComandoRecupera();
-        fabrica = cmd->executa(fabricaGravada, val1, val2, val3, sim, ecra);
+        cmd = new ComandoRecupera(this);
+        fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
     } else if (comando == "carrega") {
         cmd = new ComandoCarrega();
         fabrica = cmd->executa(fabrica, val1, val2, val3, sim, ecra);
@@ -124,7 +123,34 @@ void Simulador::simular() noexcept{
     }
 }
 
+void Simulador::addFabrica(const string nome, Fabrica* fabrica) {
+    auto it = fabricasGravadas.find(nome);
+    if (it != fabricasGravadas.end()) {
+        delete it->second;
+        it->second = fabrica;
+    }else {
+        fabricasGravadas.insert({nome, fabrica});
+    }
+}
+
+Fabrica* Simulador::getFabricaGravada(string nome) const {
+
+    auto it = fabricasGravadas.find(nome);
+    if (it != fabricasGravadas.end())
+        return it->second;
+    return nullptr;
+}
+
+map<string, Fabrica*> Simulador::getFabricasGravadas() const {
+    return fabricasGravadas;
+}
+
 Simulador::~Simulador(){
     if (ecra != nullptr) delete ecra;
     if (fabrica != nullptr) delete fabrica;
+    auto it = fabricasGravadas.begin();
+    for (; it != fabricasGravadas.end(); ++it) {
+        delete it->second;
+    }
+    fabricasGravadas.clear();
 }

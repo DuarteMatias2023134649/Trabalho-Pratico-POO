@@ -8,7 +8,8 @@
 #include "Itens.h"
 
 class PlacaDeFerro : public Itens{
-
+    public:
+        PlacaDeFerro();
 };
 
 

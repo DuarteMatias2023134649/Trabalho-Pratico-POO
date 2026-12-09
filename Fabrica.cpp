@@ -9,11 +9,11 @@
 #include "Terreno/Cratera.h"
 #include "Terreno/Deposito.h"
 
-static Terreno *criaTerreno(char tipo, int quantidade) {
+Terreno *criaTerreno(char tipo, int quantidade) {
     switch (tipo) {
         case '#': return new Cratera();
-        case '%':
-        case '$':
+        case '%': return new Deposito(tipo, quantidade);
+        case '$': return new Deposito(tipo, quantidade);
         case '~': return new Deposito(tipo, quantidade);
         default: return new Solo();
     }
@@ -77,10 +77,17 @@ Fabrica::Fabrica(int lin, int col, bool aut) {
 }
 
 Fabrica::Fabrica(const Fabrica &novo) {
+    terreno = nullptr;
+    nLinhas = 0;
+    nColunas = 0;
     *this = novo;
 }
 
 Fabrica &Fabrica::operator=(const Fabrica &outro) {
+
+    if (this == &outro) {
+        return *this;
+    }
     if (this != &outro) {
         if (terreno != nullptr) {
             for (int i = 0; i < nLinhas; i++) {
@@ -101,6 +108,20 @@ Fabrica &Fabrica::operator=(const Fabrica &outro) {
     nLinhas = outro.nLinhas;
     nColunas = outro.nColunas;
 
+    for (Engenheiro* e : engenheiros) {
+        delete e;
+    }
+    engenheiros.clear();
+
+    for (auto it = outro.getEngenheiros().begin(); it != outro.getEngenheiros().end(); ++it) {
+        if (*it != nullptr) {
+            Engenheiro* e = new Engenheiro((*it)->getNome());
+            engenheiros.push_back(e);
+        } else {
+            engenheiros.push_back(nullptr);
+        }
+    }
+
     if (nLinhas > 0 && nColunas > 0 && outro.terreno != nullptr) {
         terreno = new Terreno **[nLinhas];
         for (int i = 0; i < nLinhas; i++) {
@@ -110,6 +131,7 @@ Fabrica &Fabrica::operator=(const Fabrica &outro) {
                     char tipo = outro.terreno[i][j]->getTipo();
                     int qtd = outro.terreno[i][j]->getQuantidade();
                     terreno[i][j] = criaTerreno(tipo, qtd);
+                    *terreno[i][j] = *outro.terreno[i][j];
                 } else {
                     terreno[i][j] = nullptr;
                 }
@@ -203,7 +225,7 @@ void Fabrica::avancaInstante() {
         for (int j = 0; j < nColunas; ++j) {
             Maquina *m = terreno[i][j]->getMaquina();
             if (m != nullptr)
-                m->atuar();
+                m->atuar(this,i,j);
         }
     }
     creditos -= (int)engenheiros.size() * Settings::engenheiro_salario;
@@ -259,6 +281,36 @@ void Fabrica::removeMaquina(Maquina* maquina) {
         }
     }
     nMaquinas--;
+}
+
+Maquina* Fabrica::getVizinho(int lin, int col, char dir) const {
+    if (dir == 'c') lin--;
+    else if (dir == 'b') lin++;
+    else if (dir == 'e') col--;
+    else if (dir == 'd') col++;
+    if (lin < 0 || lin >= nLinhas || col < 0 || col >= nColunas)
+        return nullptr;
+    return terreno[lin][col]->getMaquina();
+}
+
+char Fabrica::extraiMateriaPrima(int lin, int col) {
+    if (lin < 0 || lin >= nLinhas || col < 0 || col >= nColunas)
+        return 0;
+
+    Terreno* t = terreno[lin][col];
+    if (t->getQuantidade() <= 0)
+        return 0;
+
+    char tipo = t->getTipo();
+    t->setQuantidade(t->getQuantidade() - 1);
+
+    if (t->getQuantidade() == 0) {
+        Maquina* m = t->retiraMaquina();
+        delete t;
+        terreno[lin][col] = new Solo();
+        terreno[lin][col]->setMaquina(m);
+    }
+    return tipo;
 }
 
 Fabrica::~Fabrica() {

@@ -6,11 +6,13 @@
 #define TRANSPORTADOR_H
 
 #include "Maquina.h"
-
+#include "../Fabrica.h"
 class Transportador: public Maquina {
 public:
     Transportador(char direcaoSaida);
-    void atuar() override;
+    bool recebe(Itens* it, int instante) override;
+    void atuar(Fabrica* f, int lin, int col) override;
+    string getDescricao() override;
 };
 
 

@@ -17,8 +17,8 @@ public:
     Engenheiro(string nome);
     Maquina* getAtribuida() const { return atribuida; }
     void atribuiMaquina(Maquina *a){atribuida = a;};
-    int getId(){return id;}
-    string getNome(){return Nome;}
+    int getId()const{return id;}
+    string getNome()const{return Nome;}
     ~Engenheiro();
 
 };

@@ -16,7 +16,7 @@ public:
     char getTipo() const override;
     bool aceitaMaquina() const override;
     int getQuantidade() const override;
-    void setQuantidade(int qtd);
+    void setQuantidade(int qtd) override;
     string mostraInfo()override;
 };
 

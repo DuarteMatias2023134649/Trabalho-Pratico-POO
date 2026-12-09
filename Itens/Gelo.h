@@ -8,7 +8,10 @@
 #include "Itens.h"
 
 class Gelo :public Itens{
-
+public:
+    Gelo();
+    bool eMateriaPrima() const override { return true; }
+    Itens* refina() const override;
 };
 
 

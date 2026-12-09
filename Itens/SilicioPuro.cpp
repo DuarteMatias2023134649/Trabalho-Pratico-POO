@@ -3,3 +3,5 @@
 //
 
 #include "SilicioPuro.h"
+SilicioPuro::SilicioPuro()
+    : Itens("Silicio puro", 'i', Settings::valor_silicio_puro) {}

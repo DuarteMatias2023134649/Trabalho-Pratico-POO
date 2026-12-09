@@ -41,7 +41,11 @@ Fabrica* ComandoCarrega::executa(Fabrica *f, const string& val1, const string& v
                     cout << "Erro: Ficheiro incompleto na linha " << i << ", coluna " << j << "\n";
                     return f;
                 }
-                f->setTipoTerreno(i,j,tipo);
+                int qtd = 0;
+                if (tipo == '%' || tipo == '$' || tipo == '~')
+                    qtd = Settings::deposito_quantidade_min +
+                          rand() % (Settings::deposito_quantidade_max - Settings::deposito_quantidade_min + 1);
+                f->setTipoTerreno(i, j, tipo, qtd);
             }
         }
             if (ecra != nullptr) {

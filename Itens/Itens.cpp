@@ -3,3 +3,6 @@
 //
 
 #include "Itens.h"
+
+Itens::Itens(const string& nome, char tipo, int valor)
+    : nome(nome), tipo(tipo), valor(valor) {}

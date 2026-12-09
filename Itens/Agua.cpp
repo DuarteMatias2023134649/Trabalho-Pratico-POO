@@ -3,3 +3,4 @@
 //
 
 #include "Agua.h"
+Agua::Agua() : Itens("Agua", 'a', Settings::valor_agua) {}

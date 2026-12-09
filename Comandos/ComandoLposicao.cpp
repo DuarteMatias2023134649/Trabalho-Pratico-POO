@@ -19,14 +19,13 @@ Fabrica* ComandoLposicao::executa(Fabrica *f, const string& val1, const string& 
     cout << "Posicao invalida! Use o formato exato (ex: ce).\n";
     return f;
   }
-
-  if (val1[0] < 'a' || val1[0] > 'z' ||val1[1] < 'a' || val1[1] > 'z') {
-    cout << "Posicao invalida!\n";
-    return f;
-  }
-
   int x = val1[0] - 'a';
   int y = val1[1] - 'a';
+
+  if (!f->posicaoValida(x, y)) {
+    cout << "Posicao fora da fabrica!\n";
+    return f;
+  }
 
     try {
       if (!val2.empty()) {

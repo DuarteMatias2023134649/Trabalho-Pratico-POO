@@ -34,6 +34,11 @@ Fabrica* ComandoCompra::executa(Fabrica *f, const string& val1, const string& va
     int y = val2[1] - 'a';
     char dir = val3[0];
 
+    if (!f->posicaoValida(x, y)) {
+        cout << "Posicao fora da fabrica!\n";
+        return f;
+    }
+
     if (dir != 'c' && dir != 'b' && dir != 'e' && dir != 'd') {
         cout << "Direcao invalida! Use c, b, e ou d.\n";
         return f;

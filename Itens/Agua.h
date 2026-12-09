@@ -8,7 +8,8 @@
 #include "Itens.h"
 
 class Agua : public Itens {
-
+public:
+    Agua();
 };
 
 

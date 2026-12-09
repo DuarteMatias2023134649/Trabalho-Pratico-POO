@@ -28,6 +28,11 @@ Fabrica* ComandoMelhora::executa(Fabrica *f, const string& val1, const string& v
     int x = val1[0] - 'a';
     int y = val1[1] - 'a';
 
+    if (!f->posicaoValida(x, y)) {
+        cout << "Posicao fora da fabrica!\n";
+        return f;
+    }
+
     if (f->getMaquina(x,y) == nullptr || f->getMaquina(x,y)->isMelhoravel() == false) {
         cout << "Não existe maquina nessa posição ou essa maquina nao e possivel melhorar!\n";
         return f;

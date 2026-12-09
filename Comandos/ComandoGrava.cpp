@@ -4,8 +4,10 @@
 
 #include "ComandoGrava.h"
 #include <fstream>
-ComandoGrava::ComandoGrava(){
 
+#include "../Simulador.h"
+ComandoGrava::ComandoGrava(Simulador* sim){
+    simulador = sim;
 }
 
 Fabrica* ComandoGrava::executa(Fabrica *f, const string& val1, const string& val2, const string& val3, bool& sim, Ecra *ecra) {
@@ -14,6 +16,12 @@ Fabrica* ComandoGrava::executa(Fabrica *f, const string& val1, const string& val
         cout << "A fabrica ainda nao foi criada!\n";
         return f;
     }
+
+    if (val1.empty()) {
+        cout << "Argumento Invalid!\n";
+        return f;
+    }
+    simulador->addFabrica(val1, new Fabrica(*f));
 
   return f;
 }

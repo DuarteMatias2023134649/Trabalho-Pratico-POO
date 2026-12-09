@@ -6,15 +6,21 @@
 #define OFICINA_H
 
 #include "Maquina.h"
-
+#include "../Fabrica.h"
 class Oficina : public Maquina{
     int nMelhorias = 0;
+    int nPlacas = 0;
+    int nSilicio = 0;
+    int nAgua = 0;
+    int progresso = 0;
 public:
     Oficina(char direcaoSaida);
-    void atuar() override;
+    void atuar(Fabrica* f, int lin, int col) override;
     bool isMelhoravel() const override { return nMelhorias < Settings::oficina_melhoria_max; }
     int custoMelhoria() const override { return Settings::oficina_melhoria_custo; }
+    bool recebe(Itens* it, int instante) override;
     void melhora()override;
+    string getDescricao() override;
 };
 
 

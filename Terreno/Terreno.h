@@ -17,6 +17,7 @@ public:
   virtual char getTipo() const = 0;
   virtual bool aceitaMaquina() const = 0;
   virtual int getQuantidade() const { return 0; }
+  virtual void setQuantidade(int qtd) {}
   bool temMaquina() const;
   Maquina* getMaquina() const;
   void setMaquina(Maquina* m);

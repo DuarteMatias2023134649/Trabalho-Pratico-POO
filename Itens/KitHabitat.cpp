@@ -3,3 +3,5 @@
 //
 
 #include "KitHabitat.h"
+KitHabitat::KitHabitat()
+    : Itens("Kit de habitat", 'k', Settings::valor_kit_habitat) {}

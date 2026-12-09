@@ -8,7 +8,10 @@
 #include "Itens.h"
 
 class SilicioBruto :public Itens{
-
+public:
+    SilicioBruto();
+    bool eMateriaPrima() const override { return true; }
+    Itens* refina() const override;
 };
 
 

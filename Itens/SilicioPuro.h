@@ -8,7 +8,8 @@
 #include "Itens.h"
 
 class SilicioPuro : public Itens{
-
+public:
+    SilicioPuro();
 };
 
 

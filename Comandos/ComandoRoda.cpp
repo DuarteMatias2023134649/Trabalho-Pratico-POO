@@ -29,6 +29,12 @@ Fabrica* ComandoRoda::executa(Fabrica *f, const string& val1, const string& val2
     }
     int x = val1[0] - 'a';
     int y = val1[1] - 'a';
+
+    if (!f->posicaoValida(x, y)) {
+        cout << "Posicao fora da fabrica!\n";
+        return f;
+    }
+
     Maquina* m = nullptr;
     if (f->temMaquina(x,y))
         m = f->getMaquina(x, y);

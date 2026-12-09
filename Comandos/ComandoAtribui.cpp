@@ -22,12 +22,13 @@ Fabrica* ComandoAtribui::executa(Fabrica *f, const string& val1, const string& v
         return f;
     }
 
-    if (val2[0] < 'a' || val2[0] > 'z' ||val2[1] < 'a' || val2[1] > 'z') {
-        cout << "Posicao invalida!\n";
-        return f;
-    }
     int x = val2[0] - 'a';
     int y = val2[1] - 'a';
+
+    if (!f->posicaoValida(x, y)) {
+        cout << "Posicao fora da fabrica!\n";
+        return f;
+    }
     if (f->getMaquina(x,y) == nullptr) {
         cout << "Posicao sem maquina!\n";
         return f;

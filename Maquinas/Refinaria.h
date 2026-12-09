@@ -6,11 +6,14 @@
 #define REFINARIA_H
 
 #include "Maquina.h"
-
+#include "../Fabrica.h"
 class Refinaria : public Maquina{
+    int progresso = 0;
 public:
     Refinaria(char direcaoSaida);
-    void atuar() override;
+    void atuar(Fabrica* f, int lin, int col) override;
+    bool recebe(Itens* it, int instante) override;
+    string getDescricao() override;
 };
 
 

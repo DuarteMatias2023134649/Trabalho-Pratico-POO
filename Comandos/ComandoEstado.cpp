@@ -26,7 +26,7 @@ Fabrica* ComandoEstado::executa(Fabrica *f, const string& val1, const string& va
             if (f->temMaquina(i, j)) {
                 Maquina* m = f->getMaquina(i, j);
                 if (m != nullptr) {
-                    cout << "Maquina: "<< m->getTipo()<< "\n";
+                    cout << "Maquina: "<< m->getTipo() << " Descrição: " << m->getDescricao() << "\n";
                 }
             }
         }

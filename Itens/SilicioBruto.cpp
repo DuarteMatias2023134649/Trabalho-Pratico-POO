@@ -3,3 +3,12 @@
 //
 
 #include "SilicioBruto.h"
+
+#include "SilicioPuro.h"
+
+SilicioBruto::SilicioBruto()
+    : Itens("Silicio bruto", 's', Settings::valor_silicio_bruto) {}
+
+Itens* SilicioBruto::refina() const {
+    return new SilicioPuro();
+}

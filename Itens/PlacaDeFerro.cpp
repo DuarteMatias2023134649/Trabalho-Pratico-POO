@@ -3,3 +3,5 @@
 //
 
 #include "PlacaDeFerro.h"
+PlacaDeFerro::PlacaDeFerro()
+    : Itens("Placa de ferro", 'p', Settings::valor_placa_ferro) {}

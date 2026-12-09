@@ -5,7 +5,7 @@
 #ifndef TRABALHOPRATICO_COMANDOEXECUTA_H
 #define TRABALHOPRATICO_COMANDOEXECUTA_H
 #include "Comandos.h"
-#include "../Simulador.h";
+#include "../Simulador.h"
 
 class ComandoExecuta : public Comandos{
 
